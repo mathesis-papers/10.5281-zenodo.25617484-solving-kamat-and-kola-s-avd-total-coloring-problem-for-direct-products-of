@@ -5,13 +5,15 @@
 We resolve the exact-value problem of Kamat and Kola (arXiv:2612.35150v1, §4, p. 7) by constructing an adjacent vertex distinguishing total coloring of K_m × K_n with the minimum (m−1)(n−1)+2 colors for all odd m,n ≥ 3. For m,n ≥ 5, a matching cuts Hamilton cycles into even paths so that all vertices missing any given color lie in one row. The AIRR Research Group’s triangle case extends to K_m × H with 2m colors for odd m ≥ 3 and any nonempty 2-regular graph H. A singleton factor requires one color.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25617485](https://doi.org/10.5281/zenodo.25617485)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25617484](https://doi.org/10.5281/zenodo.25617484)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [avd-total-coloring-odd-complete-products](https://mathesis-omega-research.apps.chrono-ai.fun/papers/avd-total-coloring-odd-complete-products?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Solving Kamat and Kola's AVD-total coloring problem for direct products of odd complete graphs. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/avd-total-coloring-odd-complete-products?version=1
+Haobo Ma, Wenlin Zhang (2026). Solving Kamat and Kola's AVD-total coloring problem for direct products of odd complete graphs. Mathesis, version 1. https://doi.org/10.5281/zenodo.25617485
 
 ## Statement progress
 
