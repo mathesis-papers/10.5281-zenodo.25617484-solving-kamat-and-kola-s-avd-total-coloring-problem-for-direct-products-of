@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Solving Kamat and Kola's AVD-total coloring problem for direct products of odd complete graphs},pdfauthor={Haobo Ma, Wenlin Zhang},pdfsubject={Graph coloring, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Solving Kamat and Kola's AVD-total coloring problem\\ for direct products of odd complete graphs}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve the exact-value problem of Kamat and Kola
+(arXiv:2612.35150v1, \S4, p.~7) by constructing an adjacent vertex
+distinguishing total coloring of $K_m\times K_n$ with the minimum
+$(m-1)(n-1)+2$ colors for all odd $m,n\ge3$.
+For $m,n\ge5$, a matching cuts Hamilton cycles into even paths
+so that all vertices missing any given color lie in one row.
+The AIRR Research Group's triangle case extends to $K_m\times H$
+with $2m$ colors for odd $m\ge3$ and any nonempty 2-regular graph $H$.
+A singleton factor requires one color.
+\end{abstract}
+
+\section{The exact value}
+Kamat and Kola~\cite[\S4, p.~7]{KK} write, ``Moreover, the exact value of
+$\chi''_a(K_m\times K_n)$ is still unknown for odd integers $m$ and $n$.''
+We show that for odd orders greater than one, two colors beyond the degree
+are necessary and sufficient.
+
+All graphs here are finite and simple. In the direct product $G\times H$
+two vertices are adjacent exactly when their first coordinates are adjacent
+in $G$ and their second coordinates are adjacent in $H$.
+Write $K_t$ for the complete graph on $t$ vertices. Two vertices of the
+direct product $K_m\times K_n$ are adjacent exactly when they differ in
+both row and column. A proper total coloring assigns different colors
+to adjacent vertices, to edges with a common endpoint and to each edge
+and either endpoint. The color set at a vertex consists of its own color
+and the colors of its incident edges. In an adjacent vertex distinguishing
+(AVD) total coloring, adjacent vertices have different color sets.
+Zhang and coauthors~\cite{Z} introduced this condition.
+Following Kamat and Kola~\cite[p.~2]{KK},
+write $\chi''_a$ for the minimum number of colors in such a coloring.
+
+\begin{theorem}\label{main}
+For positive odd integers $m,n$, the AVD-total chromatic number of
+the direct product of the complete graphs of orders $m$ and $n$ is
+\[
+ \chi''_a(K_m\times K_n)=
+ \begin{cases}
+ 1 & \text{if }m=1\text{ or }n=1,\\
+ (m-1)(n-1)+2 & \text{if }m,n\ge3.
+ \end{cases}
+\]
+\end{theorem}
+
+Baril, Kheddouci and Togni~\cite[Theorem~13, p.~13]{B} give a
+multiplicative bound for direct products. For distinct primes
+$m,n\ge5$, Kamat and Kola~\cite[Theorem~2.16, pp.~5--6]{KK}
+state an upper bound of $\Delta+3$, where $\Delta=(m-1)(n-1)$.
+Theorem~\ref{main} saves one color and allows equal and composite orders.
+It includes $m=5$, omitted by the condition $p>1$ in the case
+$m=4p+1$ of their proof, as observed in~\cite[Remark~10, p.~7]{E}.
+
+The AIRR Research Group~\cite[Theorems~4 and~9, pp.~3--4 and~6--7]{E}
+gives the exact value for a triangle factor and reports certificates
+for $(5,5),(5,7),(5,11),(5,13),(7,11)$ and $(7,13)$.
+The matching criterion in~\cite[Theorem~7, pp.~5--6]{E} assumes
+a decomposition of a specified residual graph. We choose the
+reserved edges and the cycles together, so that the cyclic distances
+between cuts are odd for every pair of odd orders at least five.
+
+\section{Proof of Theorem~\ref{main}}
+A singleton factor gives a nonempty edgeless product. Otherwise each
+vertex has degree $\Delta$. In any regular graph of positive degree
+$D$, each vertex sees $D+1$ distinct colors in a proper total coloring.
+With a palette of that size, both ends of every edge see the entire
+palette. This proves the regular case of the lower bound $D+2$
+of Zhang and coauthors~\cite{Z}, stated in~\cite[Theorem~1.3, p.~2]{KK}.
+With $D+2$ colors each vertex misses exactly one color. It therefore
+suffices to make the vertices missing each color an independent set.
+
+\paragraph{The row colors.}
+Label the rows by $\mathbb Z_m$, writing $\mathbb Z_s$ for residues
+modulo $s$. Reserve one perfect matching between each pair of rows.
+Color every vertex in row $a$ with $2a$, and every reserved edge
+between rows $a,b$ with $a+b$, modulo $m$. This is the midpoint rule
+of Kamat and Kola~\cite[p.~5, proof of Theorem~2.16]{KK} before
+recoloring, with color $i+1$ renamed $2i$. Doubling is injective.
+Each vertex sees each row color once, since its reserved edges
+contribute $a+b$ for every $b\ne a$.
+
+\paragraph{A triangle factor.}
+Suppose $n=3$, interchanging the factors if necessary.
+Between any two rows, shifts $+1$ and $-1$ modulo three
+give two disjoint perfect matchings. Reserve either one.
+Give the other the color $a+b$ in a disjoint copy of $\mathbb Z_m$.
+A vertex in row $a$ then misses exactly the second copy of $2a$,
+so the $2m$ colors suffice. This is the two-matching argument
+of~\cite[Theorem~4, pp.~3--4]{E} with an arbitrary choice of
+which matching to reserve.
+For $m=n=3$ the value six follows from~\cite[Corollary~2.14,
+p.~5]{KK} and earlier from~\cite[Theorem~8, pp.~10--11]{B}. Indeed,
+$(i,j)\mapsto(i+j,i-j)$ modulo three is a bijection (its determinant is $-2$) taking pairs
+that differ in both coordinates to pairs that differ in exactly one,
+giving the Cartesian square of $K_3$.
+
+\paragraph{The remaining orders.}
+Assume $m,n\ge5$. Castonguay and coauthors~\cite[\S3.2, pp.~310--311]{C}
+use a guiding color on one or three edges per Hamilton cycle for ordinary
+total coloring. We combine this idea with the alternating paths
+of Kamat and Kola~\cite[p.~5, step~(iii)]{KK}. The difficulty is to
+cover all but one row by a single matching while keeping the two ends
+of every cut on a given cycle in prescribed rows.
+
+\paragraph{Pairing the rows.}
+Put $m=2r+1$.
+We use Walecki's decomposition, negating the finite labels in Morris~\cite[\S1, p.~1]{M}. Identify the rows with
+$\{\infty\}\cup\mathbb Z_{2r}$. For $0\le i<r$ form a cycle starting at $\infty$,
+then visiting the $2r$ finite rows in consecutive pairs
+\[
+ (i+j,\ i-j-1),\qquad j=0,\ldots,r-1,
+\]
+and returning to $\infty$. The offsets $0,-1,1,-2,\ldots,r-1,-r$
+exhaust the finite rows. The two neighbors of $\infty$ are $i$ and
+$i-r$, so those edges occur once each over all cycles. Consecutive
+finite rows sum to $2i-1$ within pairs and $2i$ between pairs.
+These sums identify the cycle uniquely, since the pairs of sums
+partition $\mathbb Z_{2r}$. Thus the cycles share no edge and their
+$rm=\binom m2$ edges exhaust the row pairs.
+
+Before reduction modulo $2r$, the successive differences along the finite part have magnitudes
+$1,\ldots,2r-1$, with alternating signs starting negative.
+Mark the unique step with difference $r$ modulo $2r$.
+The marked edges pair every finite row with its translate by $r$,
+since all row edges occur once. Rotate each directed cycle to begin
+with its marked step, denoted $A\to B$ within that cycle.
+
+\paragraph{Lifting a row cycle.}
+Use columns in $\mathbb Z_n$. A shift $s$ on a step $U\to V$ means
+taking all edges $(U,x)(V,x+s)$. Each nonzero shift gives a perfect
+matching between the rows, and these matchings partition the edges
+between them.
+
+On $\{1,\ldots,n-1\}$ let $\pi$ cycle $1\to2\to3\to1$,
+fix $4$, and interchange consecutive pairs $(5,6),(7,8),\ldots$
+up to $n-1$. The list of pairs is empty for $n=5$.
+For each nonzero $d$ take the shifts
+\[
+ d,\quad \pi(d),\quad -2d,\quad
+ \underbrace{d,-d,\ldots,d,-d}_{m-3\ \mathrm{terms}}
+\]
+in order around the cycle. At each step the shifts run through all nonzero residues once,
+since $\pi$ is a permutation and $-2$ is invertible modulo $n$.
+Thus the construction partitions all product edges.
+
+Reserve the matchings for $d=4$ on every row cycle. They give
+exactly one matching between each pair of rows, so the row coloring
+above applies independently of the Walecki ordering.
+
+For $d\ne4$ one circuit of the rows advances the column by
+$\pi(d)-d\in\{1,-1,-2\}$. Each advance generates $\mathbb Z_n$.
+Consequently the walk returns to its starting row in all $n$ columns
+before closing, visiting every other row once per circuit with the
+same sequence of columns translated by a fixed offset. It is a Hamilton
+cycle of length $mn$, even when $m$ and $n$ have a common divisor.
+
+\paragraph{One color for all cuts.}
+On each marked step $A\to B$ select the edges $(A,x)(B,f(x))$
+where $f$ is negation with the images of $0$ and $-2$ exchanged.
+Thus $f(0)=2$, $f(-2)=0$, and $f(x)=-x$ elsewhere.
+Since the marked step comes first, its shift is $d=f(x)-x$. Ordinary negation has differences $-2x$, each residue once. The
+exchange replaces differences $0$ and $4$ by two more copies of $2$.
+Thus every selected edge belongs to a Hamilton cycle. Since $f$ is
+a permutation and the marked row pairs are disjoint, the selected
+edges form a matching covering exactly the vertices outside row $\infty$.
+Give them one new color and cut each Hamilton cycle at these edges.
+
+For $d\ne 2,4$ there is one cut, leaving $mn-1$ edges. For $d=2$
+there are three cuts with starting columns $-2,-1,0$. The advance
+is $\pi(2)-2=1$, so they occur on three consecutive circuits.
+The cyclic distances are $m,m,(n-2)m$ edges. Each gap loses one
+edge, leaving paths of lengths $m-1,m-1,(n-2)m-1$, all even.
+
+Use two fresh colors per Hamilton cycle. On every remaining path,
+start at its end in row $B$ and alternate these colors in the same
+order. The last edge at row $A$ has the second color. Thus only
+vertices in $A$ can miss the first color, and only vertices in $B$
+can miss the second. Internal vertices see both. Distinct cycles use
+disjoint pairs, and the shared cut color is missing precisely in row
+$\infty$. This proves properness and confines each missing color to
+one independent row. The total number of colors is
+\[
+ m+1+2r(n-2)=(m-1)(n-1)+2.\qquad\square
+\]
+
+\section{A cycle factor}
+The triangle argument used just two perfect matchings between each
+pair of rows. This also gives a sharp form of the bound for a complete
+graph times a cycle in~\cite[Theorem~2.17, p.~6]{KK}.
+
+\begin{corollary}\label{cycle}
+Let $m\ge3$ be odd, let $K_m$ be the complete graph of order $m$,
+and let $H$ be any nonempty finite simple 2-regular graph. The adjacent
+vertex distinguishing total chromatic number of their direct product is
+$\chi''_a(K_m\times H)=2m$.
+\end{corollary}
+\begin{proof}
+Orient each cycle of $H$ and let $s$ take a vertex to its successor.
+Order each row pair arbitrarily. For a pair $(a,b)$, the edges from $(a,x)$ to $(b,s(x))$
+and those from $(a,x)$ to $(b,s^{-1}(x))$ form two perfect matchings
+as $x$ ranges over $V(H)$. They are disjoint and exhaustive because
+each vertex has two distinct neighbors and $s$ is a permutation. Apply the two copies of the
+row colors as in the triangle case. The degree is $2(m-1)$, so the
+regular lower bound gives equality.
+\end{proof}
+
+For the cycle $C_n$ of length $n\ge3$, this improves the stated
+$2m+1$ bound to $2m$ for odd prime $m$ and odd $n$ coprime to $m$.
+It also drops primality, coprimality and the parity condition on $n$.
+When $n$ is odd and $n\ge m$, the same equality follows from
+Kamat and Kola~\cite[Theorem~2.13, p.~4]{KK} with $r=m-1$.
+For even $n$, the product is regular and bipartite, so equality
+already follows from Baril, Kheddouci and Togni~\cite[consequence of
+Fact~1, p.~13]{B}. See also the direct-product bound of Banerjee,
+Geetha and Somasundaram~\cite[Theorem~4.2, p.~8]{BG}.
+Our colorings in particular give ordinary total colorings with at most
+the degree plus two colors, as in~\cite[Theorem~2.18, p.~6]{KK}
+for the prime and coprime case. The question in~\cite[\S4, p.~7]{KK}
+about both bounds for arbitrary pairs of class-II graphs, whose edge
+chromatic numbers exceed their maximum degrees by one, remains beyond
+these families.
+
+\paragraph{Verification.}
+The Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/f17cf29e20737656791268aa473e238b83a8d26d/D5/S3/Combinatorics/Graph/EdgeColouring/OddCompleteProduct.lean}{\small\texttt{OddCompleteProduct.avd\_odd\_complete\_product\_iff}}
+proves that for odd natural orders an AVD-total coloring with a palette
+of size $k$ exists exactly when $k$ is at least the value in
+Theorem~\ref{main}. The
+\href{https://github.com/the-omega-institute/trureturing/blob/f17cf29e20737656791268aa473e238b83a8d26d/D5/S3/Combinatorics/Graph/EdgeColouring/OddLexCycle/Foundations.lean}{definition of \texttt{AVDColorable}}
+compares, at adjacent vertices, the sets consisting of the vertex
+color and all incident-edge colors.
+\href{https://github.com/the-omega-institute/trureturing/blob/f17cf29e20737656791268aa473e238b83a8d26d/D5/S3/Combinatorics/Graph/EdgeColouring/OddDirectProductFactors.lean}{\texttt{residualCycleIso}}
+identifies each residual factor with a cycle on all vertices, using
+\href{https://github.com/the-omega-institute/trureturing/blob/f17cf29e20737656791268aa473e238b83a8d26d/D5/S3/Combinatorics/Graph/EdgeColouring/ColumnPermutation.lean}{column permutations} with invertible
+displacements. The uniform permutation $\pi$ here and
+Corollary~\ref{cycle} have written proofs. The accompanying program
+checks individual colorings over finite ranges.
+
+\begin{thebibliography}{9}
+\bibitem{B} J.-L.~Baril, H.~Kheddouci and O.~Togni,
+\emph{Vertex Distinguishing Edge- and Total-Colorings of Cartesian and other Product Graphs},
+Ars Combin. \textbf{107} (2012), 109--127.
+\href{https://jl.baril.u-bourgogne.fr/AV1.pdf}{Author version, cited by its pagination}.
+\bibitem{BG} A.~Banerjee, J.~Geetha and K.~Somasundaram,
+\emph{Adjacent vertex distinguishing total chromatic number of graph products},
+\href{https://arxiv.org/pdf/2609.03411v1}{arXiv:2609.03411v1} (2026).
+\bibitem{C} D.~Castonguay, C.~M.~H.~de Figueiredo, L.~A.~B.~Kowada,
+C.~S.~R.~Patr\~ao, D.~Sasaki and M.~Valencia-Pabon,
+\emph{On total coloring the direct product of complete graphs},
+Procedia Computer Science \textbf{195} (2021), 306--314.
+\href{https://doi.org/10.1016/j.procs.2021.11.038}{doi:10.1016/j.procs.2021.11.038}.
+\bibitem{E} AIRR Research Group (listed by AIRR under Lluis Eriksson),
+\emph{Exact Adjacent Vertex Distinguishing Total Chromatic Numbers of
+$K_m\times K_n$: Infinite Odd Families, a Row-Missing Reduction, and
+Sharp $\Delta+2$ Certificates}, \href{https://airr.science/papers/ARR-2026-50M5NYESNG9GRRTW/}{AIRR working paper ARR-2026-50M5NYESNG9GRRTW}, v1, 23 December 2026.
+\bibitem{KK} V.~N.~Kamat and S.~R.~Kola,
+\emph{A Note on Adjacent Vertex Distinguishing Total Colorings of Direct and Skew Products of Graphs},
+\href{https://arxiv.org/pdf/2612.35150v1}{arXiv:2612.35150v1} (2026).
+\bibitem{M} J.~Morris, \emph{Walecki tournaments with an arc that lies in a unique directed triangle},
+\href{https://arxiv.org/pdf/2407.03807v1}{arXiv:2407.03807v1} (2024).
+\bibitem{Z} Z.~Zhang, X.~Chen, J.~Li, B.~Yao, X.~Lu and J.~Wang,
+\emph{On adjacent-vertex-distinguishing total coloring of graphs},
+Sci. China Ser. A Math. \textbf{48} (2005), 289--299.
+\href{https://link.springer.com/article/10.1360/03ys0207}{doi:10.1360/03ys0207}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

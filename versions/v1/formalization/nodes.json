@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:avd-total-coloring-odd-complete-products:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "f17cf29e20737656791268aa473e238b83a8d26d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/f17cf29e20737656791268aa473e238b83a8d26d/D5/S3/Combinatorics/Graph/EdgeColouring/OddCompleteProduct.lean"
+      },
+      "lineage": "collected:avd-total-coloring-odd-complete-products:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "avd-total-coloring-odd-complete-products",
+      "scope": "in_scope",
+      "statement": "For positive odd integers $m,n$, the AVD-total chromatic number of\nthe direct product of the complete graphs of orders $m$ and $n$ is\n\\[\n \\chi''_a(K_m\\times K_n)=\n \\begin{cases}\n 1 & \\text{if }m=1\\text{ or }n=1,\\\\\n (m-1)(n-1)+2 & \\text{if }m,n\\ge3.\n \\end{cases}\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Solving Kamat and Kola's AVD-total coloring problem for direct products of odd complete graphs",
+      "toolchain": null,
+      "version": 1,
+      "work": "avd-total-coloring-odd-complete-products"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:avd-total-coloring-odd-complete-products:1:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "f17cf29e20737656791268aa473e238b83a8d26d",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/f17cf29e20737656791268aa473e238b83a8d26d/D5/S3/Combinatorics/Graph/EdgeColouring/OddCompleteProduct.lean"
+      },
+      "lineage": "collected:avd-total-coloring-odd-complete-products:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "avd-total-coloring-odd-complete-products",
+      "scope": "in_scope",
+      "statement": "Let $m\\ge3$ be odd, let $K_m$ be the complete graph of order $m$,\nand let $H$ be any nonempty finite simple 2-regular graph. The adjacent\nvertex distinguishing total chromatic number of their direct product is\n$\\chi''_a(K_m\\times H)=2m$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Solving Kamat and Kola's AVD-total coloring problem for direct products of odd complete graphs",
+      "toolchain": null,
+      "version": 1,
+      "work": "avd-total-coloring-odd-complete-products"
+    }
+  ]
+}
